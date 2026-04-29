@@ -1,0 +1,18 @@
+{
+    "short_name": "PowerSync5D",
+    "name": "PowerSync 5D - Vivienda Inteligente",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/1085/1085813.png",
+            "type": "image/png",
+            "sizes": "512x512",
+            "purpose": "any maskable"
+        }
+    ],
+    "start_url": "./index.html",
+    "background_color": "#050508",
+    "display": "standalone",
+    "scope": "./",
+    "theme_color": "#00f2ff",
+    "description": "Plataforma de gestión de planos y sistemas 5D"
+}

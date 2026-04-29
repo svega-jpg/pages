@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PowerSync 5D - Vivienda Full</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">EXPLORADOR</div>
+            <nav class="folder-tree">
+                <div class="folder" onclick="toggleFolder('f1')">📁 Planos de Planta</div>
+                <div id="f1" class="sub-list" style="display:block">
+                    <div class="item active">Planta Baja - Vivienda</div>
+                </div>
+                <div class="folder" onclick="toggleFolder('f2')">⚡ Sistemas Eléctricos</div>
+                <div id="f2" class="sub-list">
+                    <div class="item">Circuito TGBT-04</div>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="viewer">
+            <header class="viewer-header">
+                <div class="view-controls">
+                    <button class="mode-btn" id="btn-2d">2D</button>
+                    <button class="mode-btn" id="btn-3d">3D</button>
+                    <button class="mode-btn" id="btn-5d">5D</button>
+                </div>
+            </header>
+            <div id="canvas-container">
+                <div class="blueprint-overlay" id="plano-box">
+                    <img src="plano_vivienda.jpg" id="plano-img">
+                    <div class="muro-3d" style="top: 15%; left: 10%; width: 80%; height: 8px;">
+                        <div class="cara frontal"></div>
+                        <div class="cara lateral"></div>
+                        <div class="cara tapa"></div>
+                    </div>
+                    <div class="muro-3d" style="top: 15%; left: 10%; width: 8px; height: 70%;">
+                        <div class="cara frontal"></div>
+                        <div class="cara lateral"></div>
+                        <div class="cara tapa"></div>
+                    </div>
+                    <div class="muro-3d" style="top: 15%; left: 45%; width: 8px; height: 70%;">
+                        <div class="cara frontal"></div>
+                        <div class="cara lateral"></div>
+                        <div class="cara tapa"></div>
+                    </div>
+                </div>
+                <div class="status-point" id="tgbt-point">
+                    <span class="label">TGBT-04</span>
+                </div>
+            </div>
+        </main>
+
+        <section class="chat-panel">
+            <div class="chat-header">ASISTENTE IA</div>
+            <div class="chat-messages" id="chat-content">
+                <div class="msg ai">IA: Sistema en línea. Listo para procesar plano_vivienda.</div>
+            </div>
+
+            <div class="export-tools">
+                <input type="file" id="file-upload" style="display:none" accept="image/*">
+                <button class="export-btn" onclick="document.getElementById('file-upload').click()">SUBIR PLANO</button>
+                <button class="export-btn" id="btn-export-pdf">EXPORTAR PDF</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" placeholder="Corregir plano o añadir nota...">
+                <button id="send-btn">Send</button>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00f2ff">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
